@@ -1,0 +1,91 @@
+attributetype ( 1.3.6.1.4.1.4203.666.1.1
+  NAME 'securityLevel'
+  DESC 'Security level'
+  EQUALITY caseIgnoreMatch
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+  SINGLE-VALUE )
+
+attributetype ( 1.3.6.1.4.1.4203.666.10.1
+  NAME 'printerId'
+  DESC 'Unique printer identifier'
+  EQUALITY caseIgnoreMatch
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+  SINGLE-VALUE )
+
+attributetype ( 1.3.6.1.4.1.4203.666.10.2
+  NAME 'printerModel'
+  DESC 'Printer model'
+  EQUALITY caseIgnoreMatch
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+  SINGLE-VALUE )
+
+attributetype ( 1.3.6.1.4.1.4203.666.10.3
+  NAME 'printerLocation'
+  DESC 'Printer physical location'
+  EQUALITY caseIgnoreMatch
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 )
+
+attributetype ( 1.3.6.1.4.1.4203.666.11.1
+  NAME 'computerHostname'
+  DESC 'Computer host name'
+  EQUALITY caseIgnoreMatch
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+  SINGLE-VALUE )
+
+attributetype ( 1.3.6.1.4.1.4203.666.11.2
+  NAME 'computerOS'
+  DESC 'Computer operating system'
+  EQUALITY caseIgnoreMatch
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 )
+
+attributetype ( 1.3.6.1.4.1.4203.666.12.1
+  NAME 'folderPath'
+  DESC 'Folder path or distinguished name'
+  EQUALITY caseIgnoreMatch
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+  SINGLE-VALUE )
+
+attributetype ( 1.3.6.1.4.1.4203.666.12.2
+  NAME 'folderName'
+  DESC 'Folder name'
+  EQUALITY caseIgnoreMatch
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+  SINGLE-VALUE )
+
+objectclass ( 1.3.6.1.4.1.4203.666.2.1
+  NAME 'securityLevelUser'
+  DESC 'Security level'
+  SUP inetOrgPerson
+  STRUCTURAL
+  MUST ( securityLevel ) )
+
+objectclass ( 1.3.6.1.4.1.4203.666.3.1
+  NAME 'securityLevelDocs'
+  DESC 'Security level'
+  SUP document
+  STRUCTURAL
+  MUST ( securityLevel ) )
+
+objectclass ( 1.3.6.1.4.1.4203.666.20.1
+  NAME 'printer'
+  DESC 'Printer objectclass'
+  SUP top
+  STRUCTURAL
+  MUST ( printerId )
+  MAY ( cn $ printerModel $ printerLocation $ description ) )
+
+objectclass ( 1.3.6.1.4.1.4203.666.21.1
+  NAME 'computer'
+  DESC 'Computer objectclass'
+  SUP top
+  STRUCTURAL
+  MUST ( computerHostname )
+  MAY ( cn $ computerOS $ description ) )
+
+objectclass ( 1.3.6.1.4.1.4203.666.22.1
+  NAME 'folder'
+  DESC 'Folder objectclass representing a filesystem or logical folder'
+  SUP top
+  STRUCTURAL
+  MUST ( folderPath )
+  MAY ( cn $ folderName $ description ) )

@@ -1,0 +1,34 @@
+services:
+  openldap:
+    image: osixia/openldap
+    command: --copy-service
+    container_name: openldap
+    hostname: openldap
+    ports: 
+      - "389:389"
+      - "636:636"
+    volumes:
+      - ./data/certificates:/container/service/slapd/assets/certs
+      - ./data/slapd/database:/var/lib/ldap
+      - ./data/slapd/config:/etc/ldap/slapd.d
+      - ./bootstrap/ldif/bootstrap.ldif:/container/service/slapd/assets/config/bootstrap/ldif/custom/bootstrap.ldif
+      - ./bootstrap/schema/custom.schema:/container/service/slapd/assets/config/bootstrap/schema/custom.schema
+    environment: 
+      - LDAP_ORGANISATION=baiim
+      - LDAP_DOMAIN=baiim.local
+      - LDAP_ADMIN_USERNAME=admin
+      - LDAP_ADMIN_PASSWORD=ZAQ!@wsx
+      - LDAP_CONFIG_PASSWORD=config_pass
+      - "LDAP_BASE_DN=dc=baiim,dc=local"
+      - LDAP_TLS_CRT_FILENAME=server.crt
+      - LDAP_TLS_KEY_FILENAME=server.key
+      - LDAP_TLS_CA_CRT_FILENAME=baiim.local.ca.crt
+      - LDAP_READONLY_USER=true
+      - LDAP_READONLY_USER_USERNAME=user-ro
+      - LDAP_READONLY_USER_PASSWORD=zaq!@WSX
+    networks:
+      - openldap
+
+networks:
+  openldap:
+    driver: bridge

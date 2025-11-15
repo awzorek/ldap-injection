@@ -1,0 +1,227 @@
+dn: ou=Resources,dc=baiim,dc=local
+objectClass: organizationalUnit
+ou: Resources
+description: Zasoby firmowe
+
+dn: ou=Users,ou=Resources,dc=baiim,dc=local
+objectClass: organizationalUnit
+ou: Users
+description: Użytkownicy w firmie
+
+dn: ou=Documents,ou=Resources,dc=baiim,dc=local
+objectClass: organizationalUnit
+ou: Documents
+description: Dokumenty firmowe
+
+dn: cn=cyber.student,ou=Users,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: securityLevelUser
+cn: Jan Kowalski
+givenName: Jan
+sn: Kowalski
+uid: cyber.student
+mail: cyber.student@baiim.local
+securityLevel: low
+title: baiim{4cc355_c0n7r0l_byp455}
+userPassword: {MD5}4twomRma3piqv4NUDQCbTg==
+
+dn: cn=theodore,ou=Users,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: securityLevelUser
+cn: Theodore the Penguin
+givenName: Theodore
+sn: the Penguin
+uid: theodore
+mail: theodore@baiim.local
+securityLevel: high
+title: Chief Executive Officer
+userPassword: {MD5}6CxRuskUkHgYUX0l42W2Cw==
+
+dn: cn=anowak,ou=Users,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: securityLevelUser
+cn: Anna Nowak
+givenName: Anna
+sn: Nowak
+uid: anowak
+mail: anowak@baiim.local
+securityLevel: medium
+title: Security Engineer
+userPassword: {MD5}DZdte7epna6032qKiq+lFw==
+
+dn: cn=meeting-notes.docx,ou=Documents,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: document
+objectClass: securityLevelDocs
+cn: meeting-notes.docx
+documentIdentifier: meeting-notes.docx
+description: Notatki ze spotkania
+documentLocation: /projects/crypto/docs/meeting-notes.docx
+securityLevel: low
+
+dn: cn=cybersec_risk_assessment.xlsx,ou=Documents,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: document
+objectClass: securityLevelDocs
+cn: cybersec_risk_assessment.xlsx
+documentIdentifier: cybersec_risk_assessment.xlsx
+description: baiim{3l3v4710n_0f_pr1v1l3635}
+documentLocation: /security/audit/cybersec_risk_assessment.xlsx
+securityLevel: high
+
+dn: cn=work_hours_tracker.xlsx,ou=Documents,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: document
+objectClass: securityLevelDocs
+cn: work_hours_tracker.xlsx
+documentIdentifier: work_hours_tracker.xlsxaa
+description: Arkusz do śledzenia godzin pracy
+documentLocation: /work/logs/work_hours_tracker.xlsx
+securityLevel: low
+
+dn: cn=system_maintenance_schedule.odt,ou=Documents,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: document
+objectClass: securityLevelDocs
+cn: system_maintenance_schedule.odt
+documentIdentifier: system_maintenance_schedule.odt
+description: harmonogram prac konserwacyjnych
+documentLocation: /schedules/system_maintenance_schedule.odt
+securityLevel: medium
+
+dn: cn=article_draft.odt,ou=Documents,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: document
+objectClass: securityLevelDocs
+cn: article_draft.odt
+documentIdentifier: article_draft.odt
+description: wstępny szkic artykułu
+documentLocation: /writings/article_draft.odt
+securityLevel: low
+
+dn: cn=software_license_list.xlsx,ou=Documents,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: document
+objectClass: securityLevelDocs
+cn: software_license_list.xlsx
+documentIdentifier: software_license_list.xlsx
+description: Spis licencji oprogramowania
+documentLocation: /licenses/software_license_list.xlsx
+securityLevel: medium
+
+dn: cn=FinancialForecast_Q4_2025.xlsx,ou=Documents,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: document
+objectClass: securityLevelDocs
+cn: FinancialForecast_Q4_2025.xlsx
+documentIdentifier: FinancialForecast_Q4_2025.xlsx
+description: Prognoza finansowa firmy na Q4 2025
+documentLocation: /finance/FinancialForecast_Q4_2025.xlsx
+securityLevel: high
+
+dn: cn=VPN_ConfigurationGuide.pdf,ou=Documents,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: document
+objectClass: securityLevelDocs
+cn: VPN_ConfigurationGuide.pdf
+documentIdentifier: VPN_ConfigurationGuide.pdf
+description: Instrukcja konfiguracji VPN
+documentLocation: /configs/VPN_ConfigurationGuide.pdf
+securityLevel: medium
+
+dn: cn=Board_meeting-confidential.pdf,ou=Documents,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: document
+objectClass: securityLevelDocs
+cn: Board_meeting-confidential.pdf
+documentIdentifier: Board_meeting-confidential.pdf
+description: Poufne podsumowanie strategiczne dla Zarządu
+documentLocation: /executive/briefings/Board_meeting-confidential.pdf
+securityLevel: high
+
+dn: cn=client_feedback.pdf,ou=Documents,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: document
+objectClass: securityLevelDocs
+cn: client_feedback.pdf
+documentIdentifier: client_feedback.pdf
+description: opinie klientów
+documentLocation: /work/reports/client_feedback.pdf
+securityLevel: low
+
+dn: cn=M404,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: printer
+cn: Printer-HP-LaserJet-01
+printerId: HP-LJ-01
+printerModel: HP LaserJet Pro M404
+printerLocation: Budynek D6, sala 302
+description: Laserowa drukarka ogólnodostępna
+
+dn: cn=WF-C5790,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: printer
+cn: Printer-Epson-Color-02
+printerId: EP-CL-02
+printerModel: Epson WorkForce Pro WF-C5790
+printerLocation: Budynek B9, sala 103
+description: Drukarka kolorowa dla pracowników
+
+dn: cn=comp-krk-02,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: computer
+cn: comp-krk-02
+computerHostname: comp-krk-02
+computerOS: Windows 11
+description: Stacja robocza działu HR
+
+dn: cn=comp-waw-01,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: computer
+cn: comp-waw-01
+computerHostname: comp-waw-01
+computerOS: Ubuntu Server 22.04
+description: Serwer aplikacji webowych
+
+dn: cn=comp-krk-03,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: computer
+cn: comp-krk-03
+computerHostname: comp-krk-03
+computerOS: Windows 11 23H2
+description: Komputer testowy działu R&D
+
+dn: cn=comp-krk-04,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: computer
+cn: comp-krk-04
+computerHostname: comp-krk-04
+computerOS: macOS Tahoe
+description: Stacja graficzna zespołu marketingu
+
+dn: cn=Manuals-Shared,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: folder
+cn: Manuals-Shared
+folderName: Manuals-Shared
+folderPath: /shares/manuals
+description: Udostępniony folder z instrukcjami obsługi
+
+dn: cn=templates-Shared,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: folder
+cn: templates-Shared
+folderName: templates-Shared
+folderPath: /shares/baiim{1nf0rm4710n_d15cl05ur3}
+description: szablony dokumentów
+
+dn: cn=Projekty-Shared,ou=Resources,dc=baiim,dc=local
+objectClass: top
+objectClass: folder
+cn: Projekty-Shared
+folderName: Projekty-Shared
+folderPath: /shares/projekty
+description: Katalog z dokumentacją projektową
