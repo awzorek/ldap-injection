@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dokumenty</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/user_panel">Panel użytkownika</a>
+      <form class="d-flex" method="POST" action="/logout">
+        <button class="btn btn-outline-light" type="submit">Wyloguj</button>
+      </form>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <h3 class="mb-3">Dokumenty dla użytkownika: {{ given_name }} {{ surname }}</h3>
+
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    {% if documents %}
+    <table class="table table-bordered table-striped align-middle shadow-sm">
+      <thead class="table-primary">
+        <tr>
+          <th>Nazwa dokumentu</th>
+          <th>Opis</th>
+          <th>Ścieżka</th>
+          <th>Poziom uprawnień</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for doc in documents %}
+        <tr>
+          <td>
+            {% set ext = doc.name.split('.')[-1] %}
+            {% if ext == 'docx' %}
+            <img src="{{ url_for('static', filename='img/word.png') }}" alt="Word" width="20" height="20">
+            {% elif ext == 'odt' %}
+            <img src="{{ url_for('static', filename='img/odt.png') }}" alt="ODT" width="20" height="20">
+            {% elif ext == 'xlsx' %}
+            <img src="{{ url_for('static', filename='img/excel.png') }}" alt="Excel" width="20" height="20">
+            {% elif ext == 'pdf' %}
+            <img src="{{ url_for('static', filename='img/pdf.png') }}" alt="PDF" width="20" height="20">
+            {% endif %}
+            <code>{{ doc.name }}</code>
+          </td>
+          <td>{{ doc.description }}</td>
+          <td><code>{{ doc.location }}</code></td>
+          <td class="security-column">
+            {% if doc.security_level == 'low' %}
+            <span class="security-low">Niski</span>
+            {% elif doc.security_level == 'medium' %}
+            <span class="security-medium">Średni</span>
+            {% elif doc.security_level == 'high' %}
+            <span class="security-high">Wysoki</span>
+            {% else %}
+            {{ doc.security_level }}
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">Brak dokumentów do wyświetlenia.</p>
+    {% endif %}
+  </div>
+</body>
+
+</html>

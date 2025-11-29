@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Logowanie</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card" style="width: 350px;">
+      <h3 class="card-title text-center mb-3">Logowanie</h3>
+      <form method="POST" action="/login">
+        <div class="mb-3">
+          <label for="uid" class="form-label">Login</label>
+          <input type="text" class="form-control" id="uid" name="uid" required>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Hasło</label>
+          <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Zaloguj</button>
+      </form>
+      {% if error %}
+      <div class="alert alert-danger mt-3" role="alert">
+        {{ error }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+
+</html>

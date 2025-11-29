@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Zasoby</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/user_panel">Panel użytkownika</a>
+      <form class="d-flex" method="POST" action="/logout">
+        <button class="btn btn-outline-light" type="submit">Wyloguj</button>
+      </form>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <h3 class="mb-3">Zasoby dla użytkownika: {{ given_name }} {{ surname }}</h3>
+
+    <form method="GET" class="mb-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-auto">
+          <label for="type" class="col-form-label">Typ zasobu:</label>
+        </div>
+        <div class="col-auto">
+          <select class="form-select" name="type" id="type" required>
+            {% for val, label in available_types %}
+            <option value="{{ val }}" {% if val==selected_type %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="btn btn-primary">Pokaż</button>
+        </div>
+      </div>
+    </form>
+
+    {% if resources %}
+    <div class="row gy-4 gx-4">
+      {% for item in resources %}
+      {% if item.printerModel and item.description and item.location %}
+      <div class="col-md-4">
+        <div class="card h-100 border rounded p-3 bg-light hover-shadow">
+          <div class="card-body">
+            <h5 class="card-title">🖨️ {{ item.printerModel }}</h5>
+            <p class="card-text"><strong>Opis: </strong>{{ item.description }}</p>
+            <p class="card-text"><strong>Lokalizacja: </strong>{{ item.location }}</p>
+          </div>
+        </div>
+      </div>
+      {% elif item.computerHostname and item.description and item.computerOS %}
+      <div class="col-md-4">
+        <div class="card h-100 border rounded p-3 bg-light hover-shadow">
+          <div class="card-body">
+            <h5 class="card-title">🖥️ {{ item.computerHostname }}</h5>
+            <p class="card-text"><strong>Opis: </strong>{{ item.description }}</p>
+            <p class="card-text"><strong>System operacyjny: </strong>{{ item.computerOS }}</p>
+          </div>
+        </div>
+      </div>
+      {% elif item.folderName and item.description and item.folderPath %}
+      <div class="col-md-4">
+        <div class="card h-100 border rounded p-3 bg-light hover-shadow">
+          <div class="card-body">
+            <h5 class="card-title">📁 {{ item.folderName }}</h5>
+            <p class="card-text"><strong>Opis: </strong>{{ item.description }}</p>
+            <p class="card-text"><strong>Ścieżka: </strong>{{ item.folderPath }}</p>
+          </div>
+        </div>
+      </div>
+      {% elif item.uid and item.givenName and item.sn and item.title and item.security_level %}
+      <div class="col-md-4">
+        <div class="card h-100 border rounded p-3 bg-light hover-shadow">
+          <div class="card-body">
+            <h5 class="card-title">🙍🏻‍♂️ {{ item.givenName }} {{ item.sn }}</h5>
+            <p class="card-text"><strong>Login: </strong>{{ item.uid }}</p>
+            <p class="card-text"><strong>Stanowisko: </strong>{{ item.title }}</p>
+            <p class="card-text">
+              <strong>Poziom uprawnień: </strong>
+              {% if item.security_level == 'low' %}
+              niski
+              {% elif item.security_level == 'medium' %}
+              średni
+              {% elif item.security_level == 'high' %}
+              wysoki
+              {% endif %}
+            </p>
+          </div>
+        </div>
+      </div>
+      {% elif item.ou and item.description %}
+      <div class="col-md-4">
+        <div class="card h-100 border rounded p-3 bg-light hover-shadow">
+          <div class="card-body">
+            <h5 class="card-title">🗃️ {{ item.ou }}</h5>
+            <p class="card-text"><strong>Opis: </strong>{{ item.description }}</p>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% elif selected_type %}
+    <p class="text-muted">Brak zasobów dla wybranego typu.</p>
+    {% elif not selected_type %}
+    <p class="text-muted">Wybierz typ zasobu z listy, aby wyświetlić informacje.</p>
+    {% endif %}
+
+    {% if error %}
+    <div class="alert alert-danger mt-3">{{ error }}</div>
+    {% endif %}
+  </div>
+
+  <div class="py-4"></div>
+</body>
+
+</html>
